@@ -14,7 +14,7 @@ const projectsData = [
       "Este dashboard de e-commerce proporciona una interfaz intuitiva para gestionar productos, pedidos, clientes y análisis de ventas. Incluye gráficos para visualizar métricas clave, sistema de notificaciones y panel de administración de usuarios con diferentes roles y permisos.",
     image: "/src/assets/projects/project1.jpg",
     tags: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
-    githubUrl: "https://github.com/tuusuario/ecommerce-dashboard",
+    githubUrl: "https://github.com/FreBrice/ecommerce-dashboard",
     liveUrl: "https://ecommerce-dashboard.ejemplo.com",
     features: [
       "Panel de análisis con métricas en tiempo real",
@@ -44,7 +44,7 @@ const projectsData = [
       "Una aplicación completa para la gestión de tareas personales y profesionales. Permite organizar tareas por proyectos y categorías, establecer fechas límite, prioridades y recordatorios. Cuenta con un sistema de autenticación seguro, almacenamiento en la nube y sincronización entre dispositivos.",
     image: "/src/assets/projects/project2.jpg",
     tags: ["React", "Firebase", "Tailwind CSS"],
-    githubUrl: "https://github.com/tuusuario/task-app",
+    githubUrl: "https://github.com/FreBrice/task-app",
     liveUrl: "https://task-app.ejemplo.com",
     features: [
       "Organización de tareas por proyectos y etiquetas",
@@ -66,6 +66,57 @@ const projectsData = [
     ],
   },
   // Otros proyectos...
+  {
+    id: "portfolio",
+    title: "Portafolio Personal",
+    description:
+      "Portafolio web profesional con secciones para proyectos, habilidades y contacto.",
+    longDescription:
+      "Portafolio personal desarrollado con React y Vite que muestra de forma atractiva los proyectos, habilidades y experiencia profesional. Incluye animaciones fluidas, diseño responsivo y un formulario de contacto funcional.",
+    image: "/portfolio3.png",
+    tags: ["React", "Vite", "Tailwind CSS", "Node.js"],
+    githubUrl: "https://github.com/FreBrice/portfolio",
+    liveUrl: "https://portafolio.ejemplo.com",
+    features: [
+      "Diseño responsivo adaptado a todos los dispositivos",
+      "Secciones: Hero, Sobre Mí, Habilidades, Proyectos y Contacto",
+      "Animaciones y transiciones fluidas",
+      "Formulario de contacto con validación",
+      "Carga optimizada con Vite",
+    ],
+    technologies: [
+      "Frontend: React 19, Vite",
+      "Estilos: Tailwind CSS",
+      "Routing: React Router",
+      "Animaciones: Framer Motion",
+    ],
+    gallery: [],
+  },
+  {
+    id: "weather-app",
+    title: "Aplicación del Clima",
+    description:
+      "Aplicación que muestra el clima actual y pronóstico de cualquier ciudad.",
+    longDescription:
+      "Aplicación web que consume la API de OpenWeatherMap para mostrar el clima actual y el pronóstico de los próximos días de cualquier ciudad del mundo. Incluye búsqueda de ciudades, visualización de temperatura, humedad, viento y condiciones meteorológicas.",
+    image: "/portfolio4.png",
+    tags: ["React", "API Integration", "CSS"],
+    githubUrl: "https://github.com/FreBrice/weather-app",
+    liveUrl: "https://weather-app.ejemplo.com",
+    features: [
+      "Búsqueda de cualquier ciudad del mundo",
+      "Clima actual con temperatura, humedad y viento",
+      "Pronóstico de los próximos días",
+      "Iconos dinámicos según las condiciones meteorológicas",
+      "Geolocalización para detectar la ciudad del usuario",
+    ],
+    technologies: [
+      "Frontend: React, CSS",
+      "API: OpenWeatherMap",
+      "Geolocalización: Geolocation API del navegador",
+    ],
+    gallery: [],
+  },
 ];
 
 export default function ProjectDetail() {

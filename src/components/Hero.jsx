@@ -5,7 +5,7 @@ import Button from '../ui/Button';
 
 export default function Hero() {
   return (
-    <section id='hero' className="relative bg-gradient-to-br from-light to-gray-100 min-h-screen flex items-center">
+    <section id='hero' className="relative bg-dark min-h-screen flex items-center">
       <div className="container-section">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Texto principal */}
@@ -13,7 +13,7 @@ export default function Hero() {
             <p className="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium mb-6">
               Desarrollador Web Full Stack
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-dark text-light mb-6 leading-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-light mb-6 leading-tight">
               Hola, soy <span className="text-primary">Fredy Briceño</span>
             </h1>
             <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0">

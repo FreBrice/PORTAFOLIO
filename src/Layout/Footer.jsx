@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from 'react-router-dom';
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaArrowUp } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowUp } from 'react-icons/fa';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -97,15 +97,6 @@ export default function Footer() {
                 aria-label="LinkedIn"
               >
                 <FaLinkedin size={24} />
-              </a>
-              <a
-                href="https://twitter.com/tuusuario"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-primary transition-colors"
-                aria-label="Twitter"
-              >
-                <FaTwitter size={24} />
               </a>
               <a
                 href="mailto:fredyhy85@gmail.com"

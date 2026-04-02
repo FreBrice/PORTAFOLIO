@@ -56,7 +56,7 @@ export default function Contact() {
                     <div className="flex-shrink-0 mt-1">{info.icon}</div>
 
                     <div className="ml-4">
-                      <h4 className="text-lg font semibold text-light">
+                      <h4 className="text-lg font-semibold text-light">
                         {info.title}
                       </h4>
                       <p className="text-gray-400">
