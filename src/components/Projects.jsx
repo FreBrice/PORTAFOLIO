@@ -11,7 +11,7 @@ export default function Projects() {
       description: "Panel de administración para tienda online con análisis de ventas y gestión de productos.",
       image: "portfolio1.jpeg",
       tags: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
-      githubUrl: "https://github.com/tuusuario/ecommerce-dashboard",
+      githubUrl: "https://github.com/FreBrice/ecommerce-dashboard",
       liveUrl: "https://ecommerce-dashboard.ejemplo.com"
     },
     {
@@ -19,7 +19,7 @@ export default function Projects() {
       description: "App de gestión de tareas con autenticación, categorías y recordatorios.",
       image: "portfolio2.jpg",
       tags: ["React", "Firebase", "Tailwind CSS"],
-      githubUrl: "https://github.com/tuusuario/task-app",
+      githubUrl: "https://github.com/FreBrice/task-app",
       liveUrl: "https://task-app.ejemplo.com"
     },
     {
@@ -27,15 +27,15 @@ export default function Projects() {
       description: "Portafolio web profesional con secciones para proyectos, habilidades y contacto.",
       image: "portfolio3.png",
       tags: ["React", "Vite", "Tailwind CSS", "Node.js"],
-      githubUrl: "https://github.com/tuusuario/portfolio",
-      liveUrl: "https://tudominio.com"
+      githubUrl: "https://github.com/FreBrice/portfolio",
+      liveUrl: "https://portafolio.ejemplo.com"
     },
     {
       title: "Aplicación del Clima",
       description: "Aplicación que muestra el clima actual y pronóstico de cualquier ciudad.",
       image: "portfolio4.png",
       tags: ["React", "API Integration", "CSS"],
-      githubUrl: "https://github.com/tuusuario/weather-app",
+      githubUrl: "https://github.com/FreBrice/weather-app",
       liveUrl: "https://weather-app.ejemplo.com"
     }
   ]
@@ -67,7 +67,7 @@ export default function Projects() {
           <Button 
             variant="secondary"
             size="lg"
-            onClick={() => window.open('https://github.com/tuusuario', '_blank')}
+            onClick={() => window.open('https://github.com/FreBrice', '_blank')}
           >
             Ver Más Proyectos
           </Button>

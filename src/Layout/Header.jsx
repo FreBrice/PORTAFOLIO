@@ -62,8 +62,7 @@ export default function Header() {
     <header
       className={`fixed w-full z-50 transition-all duration-300 ${isScrolled 
         ? "bg-[#0D0D1B]/90 shadow-md backdrop-blur-sm border-b border-[#3d3b8e]/20" 
-        : "bg-transparent"}"
-      }`}
+        : "bg-transparent"}`}
     >
       <div className="container-section py-4">
         <div className="flex justify-between items-center">
