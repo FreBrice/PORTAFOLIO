@@ -69,32 +69,16 @@ export default function ContactForm({ onSubmit }) {
       if (onSubmit) {
         await onSubmit(formData);
 
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          message: "",
-        });
-
+        // No reseteamos el formulario: si el cliente de correo no se abrió,
+        // el visitante conserva lo que escribió para reintentarlo.
         setSubmitMessage({
           type: "success",
-          text: "¡Mensaje enviado con éxito! Me pondré en contacto pronto.",
+          text: "Se ha abierto tu aplicación de correo con el mensaje listo para enviar a fredyhy85@gmail.com. Si no se abrió nada, escríbeme directamente a esa dirección.",
         });
       } else {
-        // Simulamos un envío exitoso si no hay función onSubmit
-        // En un caso real, aquí se haría la petición a una API
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          message: "",
-        });
-
         setSubmitMessage({
-          type: "success",
-          text: "¡Mensaje enviado con éxito! Me pondré en contacto pronto.",
+          type: "error",
+          text: "El envío no está configurado. Escríbeme directamente a fredyhy85@gmail.com.",
         });
       }
     } catch (error) {

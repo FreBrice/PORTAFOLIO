@@ -8,11 +8,9 @@ import {
   FaUser,
   FaBars,
 } from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function Header() {
-  const navigate = useNavigate();
-
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -46,18 +44,6 @@ export default function Header() {
     },
   ];
 
-  const handleNavigation = (to) => {
-    if (to === "/") {
-      navigate(to);
-    } else if (to.includes("#")) {
-      const element = document.querySelector(to.split("/")[1]);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-    setIsMenuOpen(false);
-  };
-
   return (
     <header
       className={`fixed w-full z-50 transition-all duration-300 ${isScrolled 
@@ -75,14 +61,14 @@ export default function Header() {
           {/* Navegación para desktop */}
           <nav className="hidden md:flex items-center space-x-6">
             {navItems.map((item, index) => (
-              <button
+              <Link
                 key={index}
-                onClick={() => handleNavigation(item.to)}
+                to={item.to}
                 className="flex items-center text-light hover:text-primary transition-colors"
               >
                 {item.icon}
                 {item.text}
-              </button>
+              </Link>
             ))}
           </nav>
 
@@ -107,19 +93,7 @@ export default function Header() {
                   key={index}
                   to={item.to}
                   className="flex items-center text-light hover:text-primary py-2 px-4 rounded-md transition-colors"
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    if (item.to.includes("#")) {
-                      setTimeout(() => {
-                        const element = document.querySelector(
-                          item.to.split("/")[1],
-                        );
-                        if (element) {
-                          element.scrollIntoView({ behavior: "smooth" });
-                        }
-                      }, 100);
-                    }
-                  }}
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   {item.icon}
                   {item.text}

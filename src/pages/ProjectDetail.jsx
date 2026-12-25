@@ -1,133 +1,27 @@
 import React from "react";
-import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { FaArrowLeft, FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-
-// En una aplicación real, estos datos vendrían de una API o un CMS
-const projectsData = [
-  {
-    id: "ecommerce-dashboard",
-    title: "E-commerce Dashboard",
-    description:
-      "Panel de administración para tienda online con análisis de ventas y gestión de productos.",
-    longDescription:
-      "Este dashboard de e-commerce proporciona una interfaz intuitiva para gestionar productos, pedidos, clientes y análisis de ventas. Incluye gráficos para visualizar métricas clave, sistema de notificaciones y panel de administración de usuarios con diferentes roles y permisos.",
-    image: "/src/assets/projects/project1.jpg",
-    tags: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
-    githubUrl: "https://github.com/tuusuario/ecommerce-dashboard",
-    liveUrl: "https://ecommerce-dashboard.ejemplo.com",
-    features: [
-      "Panel de análisis con métricas en tiempo real",
-      "Gestión completa de inventario y productos",
-      "Sistema de pedidos con múltiples estados",
-      "Gestión de clientes y segmentación",
-      "Reportes personalizables y exportables",
-    ],
-    technologies: [
-      "Frontend: React, Tailwind CSS, Chart.js",
-      "Backend: Node.js, Express",
-      "Base de datos: MongoDB",
-      "Autenticación: JWT",
-    ],
-    gallery: [
-      "/src/assets/projects/project1-1.jpg",
-      "/src/assets/projects/project1-2.jpg",
-      "/src/assets/projects/project1-3.jpg",
-    ],
-  },
-  {
-    id: "task-app",
-    title: "Aplicación de Tareas",
-    description:
-      "App de gestión de tareas con autenticación, categorías y recordatorios.",
-    longDescription:
-      "Una aplicación completa para la gestión de tareas personales y profesionales. Permite organizar tareas por proyectos y categorías, establecer fechas límite, prioridades y recordatorios. Cuenta con un sistema de autenticación seguro, almacenamiento en la nube y sincronización entre dispositivos.",
-    image: "/src/assets/projects/project2.jpg",
-    tags: ["React", "Firebase", "Tailwind CSS"],
-    githubUrl: "https://github.com/tuusuario/task-app",
-    liveUrl: "https://task-app.ejemplo.com",
-    features: [
-      "Organización de tareas por proyectos y etiquetas",
-      "Sistema de recordatorios y notificaciones",
-      "Modo oscuro/claro personalizable",
-      "Sincronización entre múltiples dispositivos",
-      "Funcionalidad offline",
-    ],
-    technologies: [
-      "React para la interfaz de usuario",
-      "Firebase Authentication para la autenticación",
-      "Firestore para la base de datos",
-      "Tailwind CSS para los estilos",
-      "PWA para funcionalidad offline",
-    ],
-    gallery: [
-      "/src/assets/projects/project2-1.jpg",
-      "/src/assets/projects/project2-2.jpg",
-    ],
-  },
-  // Otros proyectos...
-];
+import { getProjectById } from "../data/projects";
 
 export default function ProjectDetail() {
   const { projectId } = useParams();
-  const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  // Fuente única de datos (src/data/projects.js): lookup síncrono.
+  // Antes había una lista local duplicada que no coincidía con el listado
+  // (2 vs 4 proyectos) y una carga "de API" simulada con 500 ms de espera.
+  const project = getProjectById(projectId);
 
-  useEffect(() => {
-    let isMounted = true;
-
-    const loadProject = async () => {
-      // Simular carga desde API
-      await new Promise((resolve) => setTimeout(resolve, 500));
-
-      if (isMounted) {
-        const foundProject = projectsData.find((p) => p.id === projectId);
-        if (foundProject) {
-          setProject(foundProject);
-        } else {
-          setError("Proyecto no encontrado");
-        }
-        setLoading(false);
-      }
-    };
-
-    loadProject();
-
-    return () => {
-      isMounted = false; // Limpieza para evitar memory leaks
-    };
-  }, [projectId]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-dark">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-          <p className="mt-4 text-gray-400">
-            Cargando proyecto...
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
+  if (!project) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-light dark:bg-dark">
         <div className="text-center max-w-md p-8 bg-dark shadow-lg rounded-lg">
           <h2 className="text-2xl font-bold text-red-500 mb-4">Error</h2>
-          <p className="text-gray-400 mb-6">{error}</p>
+          <p className="text-gray-400 mb-6">Proyecto no encontrado</p>
           <Link to="/#projects" className="btn-primary">
             Volver a proyectos
           </Link>
         </div>
       </div>
     );
-  }
-
-  if (!project) {
-    return null;
   }
   return (
     <div className="pt-24 pb-16 bg-dark min-h-screen">
@@ -145,10 +39,7 @@ export default function ProjectDetail() {
         <div className="bg-dark rounded-lg shadow-md overflow-hidden mb-8">
           <div className="relative h-64 md:h-96">
             <img
-              src={
-                project.image ||
-                `https://via.placeholder.com/1200x600?text=${project.title}`
-              }
+              src={project.image || "/programador.png"}
               alt={project.title}
               className="w-full h-full object-cover"
             />
@@ -181,30 +72,38 @@ export default function ProjectDetail() {
                 Descripción
               </h2>
               <p className="text-gray-400 mb-6">
-                {project.longDescription}
+                {project.longDescription || project.description}
               </p>
 
-              <h3 className="text-xl font-bold text-light mb-3">
-                Características
-              </h3>
-              <ul className="list-disc pl-5 text-gray-400 mb-6">
-                {project.features.map((feature, index) => (
-                  <li key={index} className="mb-2">
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+              {project.features && project.features.length > 0 && (
+                <>
+                  <h3 className="text-xl font-bold text-light mb-3">
+                    Características
+                  </h3>
+                  <ul className="list-disc pl-5 text-gray-400 mb-6">
+                    {project.features.map((feature, index) => (
+                      <li key={index} className="mb-2">
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
 
-              <h3 className="text-xl font-bold text-light mb-3">
-                Tecnologías Utilizadas
-              </h3>
-              <ul className="list-disc pl-5 text-gray-400">
-                {project.technologies.map((tech, index) => (
-                  <li key={index} className="mb-2">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              {project.technologies && project.technologies.length > 0 && (
+                <>
+                  <h3 className="text-xl font-bold text-light mb-3">
+                    Tecnologías Utilizadas
+                  </h3>
+                  <ul className="list-disc pl-5 text-gray-400">
+                    {project.technologies.map((tech, index) => (
+                      <li key={index} className="mb-2">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </div>
 
             {/* Galería de imágenes */}
@@ -217,10 +116,7 @@ export default function ProjectDetail() {
                   {project.gallery.map((img, index) => (
                     <div key={index} className="rounded-lg overflow-hidden">
                       <img
-                        src={
-                          img ||
-                          `https://via.placeholder.com/600x400?text=Imagen+${index + 1}`
-                        }
+                        src={img || "/programador.png"}
                         alt={`${project.title} - Imagen ${index + 1}`}
                         className="w-full h-auto object-cover"
                       />

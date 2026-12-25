@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from 'react-router-dom';
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaArrowUp } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowUp } from 'react-icons/fa';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -10,12 +10,6 @@ export default function Footer() {
     });
   };
 
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
   return (
     <footer className="bg-secondary text-white">
       <div className="container-section py-12">
@@ -26,8 +20,8 @@ export default function Footer() {
               Mi<span className="text-accent">Portafolio</span>
             </Link>
             <p className="mt-4 text-gray-300">
-              Un portafolio web profesional y moderno para mostrar tus proyectos
-              y habilidades.
+              Desarrollador web full stack en Madrid. Construyo interfaces
+              modernas, accesibles y con buenas prácticas.
             </p>
           </div>
           {/* Enlaces rápidos */}
@@ -35,44 +29,44 @@ export default function Footer() {
             <h3 className="text-xl font-semibold mb-4">Enlaces Rápidos</h3>
             <ul className="space-y-2">
               <li>
-                <button
-                  onClick={() => scrollToSection("hero")}
+                <Link
+                  to="/#hero"
                   className="text-gray-300 hover:text-primary transition-colors"
                 >
                   Inicio
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("about")}
+                <Link
+                  to="/#about"
                   className="text-gray-300 hover:text-primary transition-colors"
                 >
                   Sobre Mí
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("skills")}
+                <Link
+                  to="/#skills"
                   className="text-gray-300 hover:text-primary transition-colors"
                 >
                   Habilidades
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("projects")}
+                <Link
+                  to="/#projects"
                   className="text-gray-300 hover:text-primary transition-colors"
                 >
                   Proyectos
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("contact")}
+                <Link
+                  to="/#contact"
                   className="text-gray-300 hover:text-primary transition-colors"
                 >
                   Contacto
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -99,15 +93,6 @@ export default function Footer() {
                 <FaLinkedin size={24} />
               </a>
               <a
-                href="https://twitter.com/tuusuario"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-primary transition-colors"
-                aria-label="Twitter"
-              >
-                <FaTwitter size={24} />
-              </a>
-              <a
                 href="mailto:fredyhy85@gmail.com"
                 className="text-gray-300 hover:text-primary transition-colors"
                 aria-label="Email"
@@ -123,7 +108,7 @@ export default function Footer() {
         {/* Copyright y botón para volver arriba */}
         <div className="flex flex-col md:flex-row justify-between items-center">
           <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} MiPortafolio. Todos los derechos
+            © {new Date().getFullYear()} Fredy Briceño. Todos los derechos
             reservados.
           </p>
           <button

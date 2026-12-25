@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ScrollToHash from './components/ScrollToHash'
 import Header from './Layout/Header'
 import Footer from './Layout/Footer'
 import Home from './pages/Home'
@@ -37,6 +38,7 @@ export default function App() {
   }
   return (
     <BrowserRouter>
+      <ScrollToHash />
       <div className="flex flex-col min-h-screen">
         <Header />
         <main className="flex-grow">

@@ -1,1 +1,26 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+/* F7: el sitio añade la clase .dark a <html> (App.jsx), pero Tailwind v4 por
+   defecto liga la variante dark: a prefers-color-scheme e ignora la clase.
+   Sin esto, en sistemas en modo claro las tarjetas quedan bg-white con
+   títulos text-light (blanco sobre blanco). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* F1: tema personalizado para Tailwind v4 (antes vivía solo en tailwind.config.js,
+   que v4 ya no carga, así que todas las utilidades primary/secondary/accent/light/dark
+   compilaban a nada) */
+@theme {
+  --color-primary: #0891b2; /* Color principal: Cyan */
+  --color-secondary: #1e293b; /* Color secundario: Slate oscuro */
+  --color-accent: #f97316; /* Color de acento: Naranja */
+  --color-light: #f8fafc; /* Color claro */
+  --color-dark: #0f172a; /* Color oscuro */
+}
+
+/* F2: contenedor compartido por todas las secciones (se usaba en 13 componentes
+   pero no estaba definido en ningún sitio → cero ancho máximo y cero padding) */
+@utility container-section {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}

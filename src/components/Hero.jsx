@@ -13,7 +13,7 @@ export default function Hero() {
             <p className="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium mb-6">
               Desarrollador Web Full Stack
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-dark text-light mb-6 leading-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-dark mb-6 leading-tight">
               Hola, soy <span className="text-primary">Fredy Briceño</span>
             </h1>
             <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0">
@@ -69,13 +69,10 @@ export default function Hero() {
             <div className="w-64 h-64 md:w-80 md:h-80 rounded-full bg-primary/10 p-2 animated-border">
               <div className="w-full h-full rounded-full overflow-hidden bg-gray-800">
                 {/* Aquí puedes agregar tu imagen */}
-                <img 
-                  src="/perfil.jpg" 
-                  alt="Tu Nombre" 
+                <img
+                  src="/perfil.jpg"
+                  alt="Fredy Briceño"
                   className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.target.src = 'fredy.jpg';
-                  }}
                 />
               </div>
             </div>

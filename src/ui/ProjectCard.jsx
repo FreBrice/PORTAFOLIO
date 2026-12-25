@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
+import { Link } from "react-router-dom";
 import Card from "./Card";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
-import Button from '../ui/Button';
+import Button from "../ui/Button";
 
 export default function ProjectCard({
+  id,
   title,
   description,
   image,
@@ -11,58 +13,57 @@ export default function ProjectCard({
   githubUrl,
   liveUrl,
 }) {
-  const [isHovered, setIsHovered] = useState(false);
+  // F5: la tarjeta lleva al detalle del proyecto (fuente única con ids en
+  // src/data/projects.js). Antes el detalle era inalcanzable desde el listado.
+  const detailPath = id ? `/proyecto/${id}` : null;
 
   return (
     <Card variant="interactive">
-      <div
-        className="relative overflow-hidden"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        {/* Imagen del proyecto */}
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-48 object-cover transition-transform duration-500 ease-in-out transform hover:scale-100"
-        />
-        {/* Overlay al pasar el ratón */}
+      <div className="relative overflow-hidden group">
+        {/* Imagen: enlace al detalle. tabIndex=-1 + aria-hidden para no
+            duplicar el tab stop del enlace visible del título. */}
+        {detailPath ? (
+          <Link to={detailPath} className="block" tabIndex={-1} aria-hidden="true">
+            <img
+              src={image}
+              alt=""
+              className="w-full h-48 object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+            />
+          </Link>
+        ) : (
+          <img
+            src={image}
+            alt={title}
+            className="w-full h-48 object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+          />
+        )}
+
+        {/* Overlay decorativo (F9): sin enlaces dentro. Antes había <a>
+            duplicados de los botones de abajo que quedaban focusables pero
+            invisibles (opacity-0) e inalcanzables en táctil. */}
         <div
-          className={`absolute inset-0 bg-dark/70 flex items-center justify-center transition-opacity duration-300 ${
-            isHovered ? "opacity-100" : "opacity-0"
-          }`}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-dark/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         >
-          <div className="flex space-x-3">
-            {githubUrl && (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-dark p-2 rounded-full hover:bg-primary hover:text-white transition-colors"
-                aria-label="Ver código en GitHub"
-              >
-                <FaGithub size={20} />
-              </a>
-            )}
-            {liveUrl && (
-              <a
-                href={liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-dark p-2 rounded-full hover:bg-accent hover:text-white transition-colors"
-                aria-label="Ver proyecto en vivo"
-              >
-                <FaExternalLinkAlt size={20} />
-              </a>
-            )}
-          </div>
+          <span className="bg-primary text-white text-sm font-medium px-4 py-2 rounded-full">
+            Ver detalle
+          </span>
         </div>
       </div>
 
       {/* Información del proyecto */}
       <div className="p-5">
-        <h3 className="text-xl font-bold text-light mb-2">
-          {title}
+        <h3 className="text-xl font-bold mb-2">
+          {detailPath ? (
+            <Link
+              to={detailPath}
+              className="text-light hover:text-primary transition-colors"
+            >
+              {title}
+            </Link>
+          ) : (
+            <span className="text-light">{title}</span>
+          )}
         </h3>
         <p className="text-gray-400 mb-4">{description}</p>
 
@@ -78,7 +79,7 @@ export default function ProjectCard({
           ))}
         </div>
 
-        {/* Enlaces */}
+        {/* Enlaces: siempre visibles, válidos para ratón, teclado y táctil */}
         <div className="flex space-x-3 mt-auto">
           {githubUrl && (
             <Button

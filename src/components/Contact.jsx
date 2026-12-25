@@ -28,10 +28,14 @@ export default function Contact() {
   ];
 
   const handleFormSubmit = async (formData) => {
-    // En un caso real, aquí haríamos la petición a la API backend
-    console.log("Datos del formulario:", formData);
-    // Simular una petición asíncrona
-    return new Promise((resolve) => setTimeout(resolve, 1000));
+    // Fallback honesto: sin backend, abrimos el cliente de correo del visitante
+    // con el mensaje precargado hacia mi dirección real.
+    const mailtoHref = `mailto:fredyhy85@gmail.com?subject=${encodeURIComponent(
+      formData.subject
+    )}&body=${encodeURIComponent(
+      `Nombre: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    )}`;
+    window.location.href = mailtoHref;
   };
 
   return (
